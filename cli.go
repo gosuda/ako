@@ -1034,5 +1034,6 @@ var rootCmd = &cli.Command{
 				},
 			},
 		},
+		helmCommand(),
 	},
 }
