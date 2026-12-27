@@ -1,6 +1,7 @@
 package k8s
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -210,32 +211,54 @@ type K8sDeploymentData struct {
 	Resources     *K8sResources
 }
 
+type k8sDeploymentTierOption struct {
+	name        string
+	description string
+}
+
+var k8sDeploymentTierOptions = []k8sDeploymentTierOption{
+	{name: "service", description: "Handles specific business logic, often part of a larger request."},
+	{name: "aggregator", description: "Routes user requests to services, aggregates results."},
+	{name: "orchestrator", description: "Manages complex workflows or transactions across multiple services."},
+	{name: "worker", description: "Performs asynchronous tasks, usually received via services."},
+	{name: "middleware", description: "Acts as a bridge between different services or systems."},
+	{name: "custom", description: "A user-defined role. Requires specific description from the user."},
+}
+
 func SelectK8sDeploymentTier() (string, error) {
-	choices := []string{
-		"service: Handles specific business logic, often part of a larger request.",
-		"aggregator: Routes user requests to services, aggregates results.",
-		"orchestrator: Manages complex workflows or transactions across multiple services.",
-		"worker: Performs asynchronous tasks, usually received via services.",
-		"middleware: Acts as a bridge between different services or systems.",
-		"custom: A user-defined role. Requires specific description from the user.",
+	choices := make([]string, len(k8sDeploymentTierOptions))
+	for i, option := range k8sDeploymentTierOptions {
+		choices[i] = option.name + ": " + option.description
 	}
 
-	var selectedTier string
+	var selected string
 	if err := survey.AskOne(&survey.Select{
 		Message: "Select the Kubernetes deployment tier:",
 		Options: choices,
-	}, &selectedTier); err != nil {
+	}, &selected); err != nil {
 		return "", err
 	}
 
-	sp := strings.Split(strings.TrimSpace(selectedTier), ":")
-	selectedTier = strings.TrimSpace(sp[0])
+	selectedTier := ""
+	for i, option := range k8sDeploymentTierOptions {
+		if choices[i] == selected {
+			selectedTier = option.name
+			break
+		}
+	}
+	if selectedTier == "" {
+		return "", fmt.Errorf("unknown deployment tier: %q", selected)
+	}
 
 	if selectedTier == "custom" {
 		if err := survey.AskOne(&survey.Input{
 			Message: "Enter the custom tier name:",
 		}, &selectedTier, survey.WithValidator(survey.Required)); err != nil {
 			return "", err
+		}
+		selectedTier = strings.TrimSpace(selectedTier)
+		if selectedTier == "" {
+			return "", fmt.Errorf("custom deployment tier name is required")
 		}
 	}
 
