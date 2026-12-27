@@ -126,10 +126,14 @@ Starting and continuously managing Go projects often involves the following inef
     * `ako helm repo add <name> <url>`
     * `ako helm repo remove <name>`
     * `ako helm search <repo> <query>`
+    * `ako helm chart create [--dry-run] <directory>`
+    * `ako helm chart lint <directory>`
+    * `ako helm chart template <release-name> <directory>`
+    * `ako helm chart package [--dry-run] [--destination <directory>] <directory>`
     * `ako helm release list [--namespace <namespace>] [--kube-context <context>]`
     * `ako helm release install --repo-url <url> [--namespace <namespace>] [--kube-context <context>] <release-name> <chart>`
     * `ako helm release uninstall [--namespace <namespace>] [--kube-context <context>] <release-name>`
-    * `--dry-run` is accepted by `ako helm repo add`, `ako helm repo remove`, `ako helm release install`, and `ako helm release uninstall`. It validates the arguments, prints the quoted `helm` argv plan prefixed with `dry-run:`, and does not contact a repository or cluster or write Helm state.
+    * `--dry-run` is accepted by `ako helm repo add`, `ako helm repo remove`, `ako helm chart create`, `ako helm chart package`, `ako helm release install`, and `ako helm release uninstall`. It validates the arguments, prints the quoted `helm` argv plan prefixed with `dry-run:`, and does not contact a repository or cluster or write Helm state. `ako helm chart create` refuses an existing nonempty directory and `ako helm chart package` refuses an existing archive.
     * The namespace defaults to `default` and all arguments are explicit (no interactive prompts).
 
 ## `ako`'s Philosophy

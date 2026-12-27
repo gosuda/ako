@@ -17,11 +17,12 @@ func helmCommand() *cli.Command {
 	return &cli.Command{
 		Name:        "helm",
 		Usage:       "Manage Helm repositories, charts and releases",
-		Description: "Run Helm repository, chart search and release operations through ako. Requires the helm executable on PATH; ako does not install Helm.\n\nExamples:\n  ako helm repo add bitnami https://charts.bitnami.com/bitnami\n  ako helm search bitnami wordpress\n  ako helm release install --repo-url https://charts.bitnami.com/bitnami --namespace demo mysite wordpress",
+		Description: "Run Helm repository, chart search and release operations through ako. Requires the helm executable on PATH; ako does not install Helm.\n\nExamples:\n  ako helm repo add bitnami https://charts.bitnami.com/bitnami\n  ako helm search bitnami wordpress\n  ako helm release install --repo-url https://charts.bitnami.com/bitnami --namespace demo mysite wordpress\n  ako helm chart create ./mychart",
 		Commands: []*cli.Command{
 			helmRepoCommand(),
 			helmSearchCommand(),
 			helmReleaseCommand(),
+			helmChartCommand(),
 		},
 	}
 }

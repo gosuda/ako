@@ -126,10 +126,14 @@ Go 프로젝트를 시작하고 지속적으로 관리하는 과정에는 다음
     * `ako helm repo add <name> <url>`
     * `ako helm repo remove <name>`
     * `ako helm search <repo> <query>`
+    * `ako helm chart create [--dry-run] <directory>`
+    * `ako helm chart lint <directory>`
+    * `ako helm chart template <release-name> <directory>`
+    * `ako helm chart package [--dry-run] [--destination <directory>] <directory>`
     * `ako helm release list [--namespace <namespace>] [--kube-context <context>]`
     * `ako helm release install --repo-url <url> [--namespace <namespace>] [--kube-context <context>] <release-name> <chart>`
     * `ako helm release uninstall [--namespace <namespace>] [--kube-context <context>] <release-name>`
-    * `--dry-run` 옵션은 `ako helm repo add`, `ako helm repo remove`, `ako helm release install`, `ako helm release uninstall` 명령에서 사용할 수 있습니다. 인수를 검증하고 인용된 `helm` argv 계획을 `dry-run:` 접두사와 함께 출력하며, 저장소나 클러스터에 연결하거나 Helm 상태를 쓰지 않습니다.
+    * `--dry-run` 옵션은 `ako helm repo add`, `ako helm repo remove`, `ako helm chart create`, `ako helm chart package`, `ako helm release install`, `ako helm release uninstall` 명령에서 사용할 수 있습니다. 인수를 검증하고 인용된 `helm` argv 계획을 `dry-run:` 접두사와 함께 출력하며, 저장소나 클러스터에 연결하거나 Helm 상태를 쓰지 않습니다. `ako helm chart create`는 이미 존재하는 비어 있지 않은 디렉토리를 거부하고, `ako helm chart package`는 이미 존재하는 아카이브를 거부합니다.
     * 네임스페이스는 기본적으로 `default`이며, 모든 인수는 명시적으로 전달합니다 (대화형 프롬프트 없음).
 
 ## `ako`의 지향점 (Philosophy)
