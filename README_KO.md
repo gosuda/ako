@@ -120,6 +120,18 @@ Go 프로젝트를 시작하고 지속적으로 관리하는 과정에는 다음
             * `pods`, `services`, `deployments`, `ingress` 등 자주 확인하는 쿠버네티스 리소스 타입을 선택하여 `kubectl get <리소스>` 명령을 간편하게 실행하고 결과를 보여줍니다. (단일 네임스페이스 내의 모든 리소스를 확인)
     * 이 워크플로우를 통해 개발자는 모노레포 환경에서 여러 서비스를 관리하면서도, 복잡한 `kubectl` 명령이나 매니페스트 파일 구조에 대한 깊은 이해 없이도 로컬 K3d 환경의 단일 네임스페이스 내에서 컨테이너화된 애플리케이션들을 쉽게 빌드, 배포, 테스트할 수 있습니다.
 
+6.  Helm 저장소, 차트 및 릴리스 관리 (`ako helm`):
+    * Helm은 이미 PATH에 있어야 합니다 (ako는 Helm을 설치하지 않습니다).
+    * `ako helm repo list`
+    * `ako helm repo add <name> <url>`
+    * `ako helm repo remove <name>`
+    * `ako helm search <repo> <query>`
+    * `ako helm release list [--namespace <namespace>] [--kube-context <context>]`
+    * `ako helm release install --repo-url <url> [--namespace <namespace>] [--kube-context <context>] <release-name> <chart>`
+    * `ako helm release uninstall [--namespace <namespace>] [--kube-context <context>] <release-name>`
+    * `--dry-run` 옵션은 `ako helm repo add`, `ako helm repo remove`, `ako helm release install`, `ako helm release uninstall` 명령에서 사용할 수 있습니다. 인수를 검증하고 인용된 `helm` argv 계획을 `dry-run:` 접두사와 함께 출력하며, 저장소나 클러스터에 연결하거나 Helm 상태를 쓰지 않습니다.
+    * 네임스페이스는 기본적으로 `default`이며, 모든 인수는 명시적으로 전달합니다 (대화형 프롬프트 없음).
+
 ## `ako`의 지향점 (Philosophy)
 
 `ako`는 다음과 같은 핵심 철학을 바탕으로 설계되었습니다.

@@ -120,6 +120,18 @@ Starting and continuously managing Go projects often involves the following inef
             * Select frequently checked Kubernetes resource types like `pods`, `services`, `deployments`, `ingress` to easily run the `kubectl get <resource>` command and view the results. (Checks all resources within the single namespace).
     * This workflow allows developers, even without deep knowledge of complex `kubectl` commands or manifest file structures, to easily build, deploy, and test containerized applications within a single namespace in a local K3d environment while managing multiple services in a monorepo.
 
+6.  Helm repository, chart and release management (`ako helm`):
+    * Helm must already be on PATH (ako does not install Helm).
+    * `ako helm repo list`
+    * `ako helm repo add <name> <url>`
+    * `ako helm repo remove <name>`
+    * `ako helm search <repo> <query>`
+    * `ako helm release list [--namespace <namespace>] [--kube-context <context>]`
+    * `ako helm release install --repo-url <url> [--namespace <namespace>] [--kube-context <context>] <release-name> <chart>`
+    * `ako helm release uninstall [--namespace <namespace>] [--kube-context <context>] <release-name>`
+    * `--dry-run` is accepted by `ako helm repo add`, `ako helm repo remove`, `ako helm release install`, and `ako helm release uninstall`. It validates the arguments, prints the quoted `helm` argv plan prefixed with `dry-run:`, and does not contact a repository or cluster or write Helm state.
+    * The namespace defaults to `default` and all arguments are explicit (no interactive prompts).
+
 ## `ako`'s Philosophy
 
 `ako` is designed based on the following core philosophies:
